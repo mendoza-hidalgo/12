@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yapear a</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            position: relative;
+            min-height: 100vh;
+        }
+        .header {
+            background-color: #ffffff00;
+            color: rgb(0, 0, 0);
+            padding: 50px 55px;
+            text-align: left;
+            position: relative;
+            font-size: 10px;
+        }
+        .header h1 {
+            margin: 0;
+        }
+        .header .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 10px 20px;
+        }
+        .recipient {
+            font-weight: bold;
+            font-size: 20px;
+            color: #8e24aa;
+            transform: translateY(-120px);
+        }
+        .amount {
+            font-size: 50px;
+            color: #8e24aa;
+            margin: 100px 0 10px 0;
+            transform: translateY(-150px);
+            position: relative;
+        }
+        .symbol {
+            font-size: 30px;
+            opacity: 0.6;
+        }
+        .decimals {
+            opacity: 0.5;
+            font-size: 0.9em;
+        }
+        .limit {
+            color: gray;
+            font-size: 14px;
+            transform: translateY(-150px);
+            position: relative;
+            background-color: #f0f0f0;
+        }
+        .message {
+            margin-top: 20px;
+            color: #999999;
+            font-size: 16px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            transform: translateY(-80px);
+            position: relative;
+        }
+        .buttons {
+            margin-top: -30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #00bfa5;
+            background-color: white;
+            color: #00bfa5;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            min-width: 130px;
+            text-align: center;
+        }
+        .button-primary {
+            padding: 18px 170px;
+            border-radius: 8px;
+            background-color: #00bfa5;
+            color: white;
+        }
+        .keyboard {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+        }
+        .key {
+            padding: 20px;
+            background-color: #f0f0f0dc;
+            font-size: 24px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .key:active {
+            background-color: #ccc;
+        }
+        .key-special {
+            background-color: #e0e0e0;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        .popup {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            text-align: center;
+            width: 190px;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #00c4cc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        html, body {
+            overflow: hidden;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Yapear a</h1>
+    <div class="close">×</div>
+</div>
+
+<div class="container">
+    <div class="recipient" contenteditable="true">Izi*corporacion Oasis</div>
+    <div class="amount">
+        <span class="symbol">s/</span>
+        <span id="number">90<span class="decimals">.00</span></span>
+    </div>
+    
+    <div class="limit">Puedes yapear hasta S/ 500 diarios</div>
+
+    <div class="message">Agregar mensaje</div>
+    
+    <div class="buttons">
+        <button class="button button-primary" onclick="yapear()">YAPEAR</button>
+    </div>
+
+    <div class="keyboard">
+        <div class="key" onclick="appendNumber('1')">1</div>
+        <div class="key" onclick="appendNumber('2')">2</div>
+        <div class="key" onclick="appendNumber('3')">3</div>
+        <div class="key" onclick="appendNumber('4')">4</div>
+        <div class="key" onclick="appendNumber('5')">5</div>
+        <div class="key" onclick="appendNumber('6')">6</div>
+        <div class="key" onclick="appendNumber('7')">7</div>
+        <div class="key" onclick="appendNumber('8')">8</div>
+        <div class="key" onclick="appendNumber('9')">9</div>
+        <div class="key key-special" onclick="appendDot()">.</div>
+        <div class="key" onclick="appendNumber('0')">0</div>
+        <div class="key key-special" onclick="deleteLast()">⌫</div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <div class="loader"></div>
+        <div>Yapeando</div>
+    </div>
+</div>
+
+<script>
+    function yapear() {
+        const nombre = document.querySelector('.recipient').innerText.trim();
+        
+        // Obtener solo el texto antes del .decimals
+        const number = document.getElementById('number');
+        const monto = number.childNodes[0].nodeValue.trim();
+
+        const now = new Date();
+        const fecha = now.toLocaleDateString('es-PE');
+        const hora = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+
+        const codigoSeguridad = Math.floor(100000 + Math.random() * 900000);
+        const celular = '681';
+        const destino = 'BCP';
+        const operacion = Math.floor(10000000 + Math.random() * 90000000);
+
+        const params = new URLSearchParams({
+            nombre: nombre,
+            monto: monto,
+            fecha: fecha,
+            hora: hora,
+            codigo: codigoSeguridad,
+            celular: celular,
+            destino: destino,
+            operacion: operacion
+        });
+
+        document.getElementById('overlay').style.display = 'flex';
+
+        setTimeout(function() {
+            window.location.href = 'pago-oasis.html?' + params.toString();
+        }, 3000);
+    }
+
+    function appendNumber(num) {
+        const numberSpan = document.getElementById('number');
+        let current = numberSpan.childNodes[0].nodeValue.trim();
+
+        if (current === "0" || current === "100") {
+            current = "";
+        }
+        numberSpan.childNodes[0].nodeValue = current + num;
+    }
+
+    function appendDot() {
+        const numberSpan = document.getElementById('number');
+        let current = numberSpan.childNodes[0].nodeValue;
+        if (!current.includes('.')) {
+            numberSpan.childNodes[0].nodeValue = current + '.';
+        }
+    }
+
+    function deleteLast() {
+        const numberSpan = document.getElementById('number');
+        let current = numberSpan.childNodes[0].nodeValue;
+        current = current.slice(0, -1);
+        if (current === "") {
+            current = "0";
+        }
+        numberSpan.childNodes[0].nodeValue = current;
+    }
+</script>
+
+</body>
+</html>

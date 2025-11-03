@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Billetera Digital</title>
+
+  <style>
+    /* ----------- ESTILOS GENERALES ----------- */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overflow-y: auto; /* permite scroll */
+      touch-action: auto;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #550c68, #8e24aa);
+      color: white;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----------- ENCABEZADO ----------- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background-color: #5e0c72;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-icon {
+      margin-right: 15px;
+      font-size: 24px;
+    }
+
+    .user-greeting {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .badge {
+      background-color: #f1c40f;
+      color: black;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: 5px;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 15px;
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    /* ----------- SERVICIOS ----------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .service-icon {
+      background-color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .service-text {
+      font-size: 12px;
+      color: white;
+    }
+
+    .savings-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: #f1c40f;
+      color: black;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+
+    /* ----------- PROMOCIONES ----------- */
+    .promo-container {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .promo-card {
+      background-color: white;
+      border-radius: 15px;
+      min-width: 250px;
+      height: 120px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    /* ----------- INDICADORES ----------- */
+    .indicator-dots {
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .dot {
+      height: 5px;
+      width: 5px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0 3px;
+    }
+
+    .active-dot {
+      background-color: white;
+      width: 15px;
+      border-radius: 3px;
+    }
+
+    /* ----------- CONTENIDO PRINCIPAL ----------- */
+    .main-white {
+      background-color: white;
+      color: #5e0c72;
+      padding-bottom: 120px; /* espacio para footer fijo */
+    }
+
+    .balance-container,
+    .movements-container {
+      background-color: white;
+      margin: 15px;
+      border-radius: 15px;
+      padding: 15px;
+      color: #5e0c72;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .balance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hide-balance {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .hide-icon {
+      width: 40px;
+      height: 30px;
+      margin-right: 10px;
+    }
+
+    .balance-amount {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .movements-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .show-movements {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    /* ----------- BOTONES ----------- */
+    .button-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    .button {
+      width: 48%;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .scan-button {
+      background-color: white;
+      color: #00bfa5;
+      border: 2px solid #00bfa5;
+      margin-top: -20px;
+    }
+
+    .yapear-button {
+      background-color: #00bfa5;
+      color: white;
+      border: none;
+      margin-top: -20px;
+    }
+
+    /* ----------- FOOTER ----------- */
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      padding: 15px;
+      background-color: #5e0c72;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      left: 0;
+    }
+
+    /* ----------- MODAL DE CÁMARA ----------- */
+    #camera-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      flex-direction: column;
+    }
+
+    #camera-modal video {
+      max-width: 90%;
+      border: 5px solid white;
+      border-radius: 15px;
+    }
+
+    #camera-modal button {
+      margin-top: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="menu-icon">☰</div>
+      <div class="user-greeting">Hola, Putito <span class="badge">Gratis</span></div>
+    </div>
+    <div class="header-right">
+      <div class="icon">🎧</div>
+      <div class="icon">🔔</div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-icon">
+        <img src="yapear-servicios.png" alt="Mi primer icono">
+      </div>
+      <div class="service-text">Mi primer servicio</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="yapear-servicios.png" alt="Yapear servicios"></div>
+      <div class="service-text">Yapear servicios</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="promos.png" alt="Promociones"></div>
+      <div class="service-text">Promos</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="creditos.png" alt="Código de aprobación"></div>
+      <div class="service-text">Código de aprobación</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="creditos.png" alt="Créditos"></div>
+      <div class="service-text">Créditos</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="tienda.png" alt="Tienda"></div>
+      <div class="service-text">Tienda</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon" style="position: relative;">
+        <img src="entradas.png" alt="Entradas">
+        <span class="savings-badge">Futbol</span>
+      </div>
+      <div class="service-text">Entradas</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><img src="ver-todo.png" alt="Ver todo"></div>
+      <div class="service-text">Ver todo</div>
+    </div>
+  </div>
+
+  <!-- PROMOS -->
+  <div class="promo-container">
+    <div class="promo-card">
+      <img src="entradas-2d.png" alt="Promo Tienda">
+    </div>
+    <div class="promo-card">
+      <img src="audifonos.png" alt="Promo SOAT">
+    </div>
+  </div>
+
+  <div class="main-white">
+    <div class="indicator-dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot active-dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="balance-container">
+      <div class="balance-row">
+        <div class="hide-balance">
+          <img src="SALDO.png" class="hide-icon" alt="Ocultar">
+          Ocultar saldo
+        </div>
+        <div class="balance-amount">S/ 1 529 887.65</div>
+      </div>
+    </div>
+
+    <div class="movements-container">
+      <div class="show-movements">
+        <span style="background-color: #8e44ad; color: white; padding: 2px 7px; border-radius: 5px; margin-right: 10px;">☰</span>
+        Mostrar movimientos
+      </div>
+      <span>▼</span>
+    </div>
+
+    <div class="button-container">
+      <div class="button scan-button" onclick="window.location.href='escanear-qr.html'">
+        <span style="margin-right: 10px;">⊞</span> ESCANEAR QR
+      </div>
+      <div class="button yapear-button" id="yapearBtn" onclick="window.location.href='escanear-oasis.html';">
+        <span style="margin-right: 10px;">💸</span> YAPEAR
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>🏠</div>
+    <div>💳</div>
+    <div>🎁</div>
+    <div>⚙️</div>
+  </div>
+
+</body>
+</html>
